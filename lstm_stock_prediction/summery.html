@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Summary: Stock Price Prediction</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0 auto;
+            max-width: 800px;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2 {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            color: #111;
+        }
+        pre {
+            background-color: #f6f8fa;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+        }
+        code {
+            font-family: "Courier New", Courier, monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .submitted-by {
+            text-align: right;
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project Summary: Stock Price Prediction using LSTM</h1>
+    
+    <div class="submitted-by">
+        <p>
+            <strong>Submitted by:</strong> Devyansh Gupta<br>
+            <strong>Contact:</strong> 8478890290<br>
+            <strong>Email:</strong> devyanshgupta2006@gmail.com
+        </p>
+    </div>
+
+    <h2>1. Objective</h2>
+    <p>The goal of this project was to build and evaluate an LSTM (Long Short-Term Memory) neural network to predict the closing price of a stock (AAPL). The project utilized live financial data fetched from Yahoo Finance via the <code>yfinance</code> library and followed a structured machine learning workflow from data collection to model evaluation.</p>
+
+    <h2>2. Project Structure</h2>
+    <p>The project was organized into a clean, modular structure to separate concerns and improve maintainability:</p>
+    <pre><code>lstm_stock_prediction/
+├── data/
+│   └── AAPL.csv
+├── models/
+│   └── AAPL_lstm_model.h5
+├── notebooks/
+│   └── eda_and_prototyping.ipynb
+├── results/
+│   └── AAPL_prediction_plot.png
+├── src/
+│   ├── data_collection.py
+│   ├── model.py
+│   └── main.py
+└── requirements.txt</code></pre>
+
+    <h2>3. Implementation Steps</h2>
+    <ul>
+        <li><strong>Phase 1: Data Collection:</strong> A script (<code>src/data_collection.py</code>) was created to fetch historical stock data for AAPL and save it locally.</li>
+        <li><strong>Phase 2: Data Preprocessing:</strong> The main training script (<code>src/main.py</code>) loaded the data, selected the 'Close' price, and scaled it using <code>MinMaxScaler</code> to prepare it for the LSTM model.</li>
+        <li><strong>Phase 3: Model Development:</strong> A separate script (<code>src/model.py</code>) defined the LSTM network architecture, which consists of two LSTM layers with Dropout for regularization, followed by two Dense layers.</li>
+        <li><strong>Phase 4: Training & Evaluation:</strong> The training pipeline in <code>src/main.py</code> handled the creation of time-series sequences, model training for 50 epochs, prediction, and performance evaluation.</li>
+    </ul>
+
+    <h2>4. Evaluation Results</h2>
+    <p>The model's performance was evaluated on the test set (the most recent 20% of the data). The key metrics are as follows:</p>
+    <ul>
+        <li><strong>Root Mean Squared Error (RMSE):</strong> 7.40</li>
+        <li><strong>Mean Absolute Error (MAE):</strong> 6.07</li>
+        <li><strong>Mean Absolute Percentage Error (MAPE):</strong> 2.91%</li>
+        <li><strong>Directional Accuracy:</strong> 52.08%</li>
+    </ul>
+    <p><strong>Interpretation:</strong> The model's predictions are, on average, off by approximately $6.07. It correctly predicted the direction of the stock's movement (up or down) about 52% of the time, which is slightly better than a random chance.</p>
+
+    <h2>5. Prediction Visualization</h2>
+    <p>The following plot visualizes the model's predictions (green line) against the actual stock prices (orange line) for the validation period.</p>
+    <div>
+        <img src="results/AAPL_prediction_plot.png" alt="">
+    </div>
+    <p>This visualization confirms that the model has successfully learned the general trend of the stock price but still has room for improvement in capturing more volatile movements.</p>
+
+</body>
+</html>
